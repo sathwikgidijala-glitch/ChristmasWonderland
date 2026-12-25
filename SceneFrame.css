@@ -1,0 +1,633 @@
+.scene-frame {
+  position: absolute;
+  inset: 0;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--snow-ivory);
+  background: #081316;
+}
+
+.scene-frame__photo,
+.scene-frame__grade,
+.scene-frame__grain,
+.scene-frame__aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-frame__photo {
+  z-index: -3;
+  inset: -2%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.025);
+  filter: saturate(0.92) contrast(1.03);
+  animation: photo-settle 1.4s ease-out both;
+}
+
+.scene-frame__media {
+  overflow: hidden;
+  background-color: #081316;
+  transition: filter 500ms ease;
+}
+
+.scene-frame__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: saturate(0.92) contrast(1.03);
+  transition: opacity 700ms ease;
+}
+
+.scene-frame__media.has-video .scene-frame__video {
+  opacity: 1;
+}
+
+.scene-frame__grade {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(5, 13, 16, 0.68) 0%, rgba(5, 13, 16, 0.38) 35%, rgba(5, 13, 16, 0.04) 78%),
+    linear-gradient(0deg, rgba(5, 12, 15, 0.68) 0%, rgba(5, 12, 15, 0.14) 38%, rgba(5, 12, 15, 0.22) 100%);
+}
+
+.scene-frame__grain {
+  z-index: -1;
+  opacity: 0.17;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(238, 231, 211, 0.035) 0, rgba(238, 231, 211, 0.035) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(5, 14, 17, 0.025) 0, rgba(5, 14, 17, 0.025) 1px, transparent 1px, transparent 4px);
+  mix-blend-mode: soft-light;
+}
+
+.scene-frame__aurora {
+  z-index: 0;
+  inset: 5% -10% 38%;
+  opacity: 0.28;
+  background: radial-gradient(ellipse at 55% 45%, rgba(79, 166, 142, 0.22), transparent 65%);
+  filter: blur(24px);
+  animation: aurora-breathe 9s ease-in-out infinite alternate;
+}
+
+.scene-frame__snow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  opacity: var(--snow-opacity, 0.45);
+  background: rgba(255, 252, 245, 0.92);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.38);
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+
+.scene-frame__snow.is-reduced .snowflake {
+  animation: none;
+  opacity: 0.24;
+}
+
+.arrival-wordmark {
+  position: absolute;
+  z-index: 5;
+  top: clamp(28px, 5vh, 54px);
+  left: clamp(24px, 7vw, 104px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(248, 242, 228, 0.82);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.arrival-wordmark__mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--winter-brass);
+  border: 1px solid rgba(200, 166, 106, 0.45);
+  border-radius: 50%;
+}
+
+.scene-content {
+  position: absolute;
+  z-index: 4;
+  left: clamp(22px, 6.5vw, 100px);
+  bottom: clamp(88px, 12vh, 144px);
+  width: min(530px, 47vw);
+  max-height: calc(100dvh - 130px);
+  overflow-y: auto;
+  padding: clamp(24px, 3vw, 36px);
+  border-left: 1px solid rgba(200, 166, 106, 0.55);
+  background: linear-gradient(112deg, rgba(7, 15, 17, 0.76), rgba(7, 15, 17, 0.26));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(5px) saturate(1.1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 166, 106, 0.55) transparent;
+}
+
+.scene-heading-group {
+  margin: 0 0 22px;
+}
+
+.scene-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--winter-brass);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.scene-eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.scene-heading {
+  max-width: 13ch;
+  margin: 0;
+  color: #fbf6ed;
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.2vw, 4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  text-shadow: 0 3px 28px rgba(0, 0, 0, 0.24);
+}
+
+.scene-description {
+  max-width: 42ch;
+  margin: 14px 0 0;
+  color: rgba(246, 241, 231, 0.83);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.scene-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.scene-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid rgba(246, 241, 231, 0.33);
+  border-radius: 999px;
+  background: rgba(9, 19, 20, 0.3);
+  color: rgba(251, 247, 237, 0.93);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  text-decoration: none;
+}
+
+.scene-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(200, 166, 106, 0.8);
+  background: rgba(200, 166, 106, 0.14);
+  color: #fffaf0;
+}
+
+.scene-action:focus-visible,
+.scene-input:focus-visible,
+.scene-textarea:focus-visible,
+.nav-btn:focus-visible,
+.music-btn:focus-visible,
+.volume-slider:focus-visible {
+  outline: 2px solid #f4d39a;
+  outline-offset: 3px;
+}
+
+.scene-action:disabled {
+  opacity: 0.76;
+  cursor: default;
+}
+
+.scene-action--primary {
+  border-color: rgba(239, 218, 175, 0.92);
+  background: linear-gradient(135deg, #e3c995, #c8a66a);
+  color: #14201d;
+  box-shadow: 0 8px 24px rgba(15, 20, 17, 0.22);
+}
+
+.scene-action--primary:hover:not(:disabled) {
+  border-color: #fff0c8;
+  background: linear-gradient(135deg, #f1dfb7, #d8b97d);
+  color: #101a17;
+  box-shadow: 0 12px 30px rgba(19, 23, 17, 0.32);
+}
+
+.scene-action--quiet {
+  border-color: rgba(246, 241, 231, 0.24);
+  background: rgba(246, 241, 231, 0.06);
+}
+
+.scene-actions--stacked {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.scene-actions--stacked .scene-action {
+  justify-content: space-between;
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 0 15px;
+}
+
+.scene-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 1px solid rgba(200, 166, 106, 0.75);
+  background: rgba(245, 239, 223, 0.07);
+  color: rgba(250, 245, 231, 0.9);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.35;
+  animation: note-appear 260ms ease-out both;
+}
+
+.scene-kicker-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(250, 244, 232, 0.62);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scene-kicker-line svg {
+  color: var(--winter-brass);
+}
+
+.scene-frame--arrival .scene-frame__grade {
+  background:
+    linear-gradient(90deg, rgba(4, 12, 15, 0.72) 0%, rgba(4, 12, 15, 0.36) 39%, rgba(4, 12, 15, 0.02) 82%),
+    linear-gradient(0deg, rgba(4, 12, 15, 0.44), transparent 52%, rgba(4, 12, 15, 0.23));
+}
+
+.scene-frame--arrival .scene-content {
+  top: 50%;
+  bottom: auto;
+  left: clamp(24px, 8vw, 128px);
+  width: min(660px, 54vw);
+  max-height: unset;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+  transform: translateY(-34%);
+}
+
+.scene-frame--arrival .scene-heading-group {
+  margin-bottom: 25px;
+}
+
+.scene-frame--arrival .scene-eyebrow {
+  margin-bottom: 17px;
+}
+
+.scene-frame--arrival .scene-heading {
+  max-width: 10ch;
+  font-size: clamp(3.5rem, 7.3vw, 6.75rem);
+  line-height: 0.87;
+}
+
+.scene-frame--arrival .scene-description {
+  max-width: 38ch;
+  margin-top: 21px;
+  color: rgba(248, 243, 231, 0.84);
+  font-size: clamp(0.96rem, 1.15vw, 1.12rem);
+}
+
+.scene-frame--arrival .scene-actions {
+  margin-top: 0;
+}
+
+.scene-frame--workshop .scene-content {
+  right: clamp(22px, 6vw, 94px);
+  left: auto;
+  width: min(500px, 42vw);
+}
+
+.scene-frame--square .scene-frame__grade {
+  transition: background 600ms ease;
+}
+
+.scene-frame--square.tree-is-lit .scene-frame__grade {
+  background:
+    radial-gradient(ellipse at 62% 39%, rgba(222, 180, 96, 0.18), transparent 33%),
+    linear-gradient(90deg, rgba(5, 13, 16, 0.68) 0%, rgba(5, 13, 16, 0.34) 35%, rgba(5, 13, 16, 0.04) 78%),
+    linear-gradient(0deg, rgba(5, 12, 15, 0.68) 0%, rgba(5, 12, 15, 0.14) 38%, rgba(5, 12, 15, 0.22) 100%);
+}
+
+.scene-frame--postoffice {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scene-frame--postoffice .scene-frame__grade {
+  background:
+    linear-gradient(90deg, rgba(9, 12, 13, 0.1), rgba(9, 12, 13, 0.7) 44%, rgba(9, 12, 13, 0.78)),
+    linear-gradient(0deg, rgba(8, 13, 14, 0.38), rgba(8, 13, 14, 0.16));
+}
+
+.scene-frame--postoffice .scene-content {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  width: min(940px, 73vw);
+  max-width: 940px;
+  max-height: none;
+  overflow: visible;
+  margin: 0 4vw 0 auto;
+  padding: 120px 0 64px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.scene-frame--postoffice .scene-heading-group {
+  margin-bottom: 18px;
+}
+
+.scene-frame--postoffice .scene-heading {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+}
+
+.scene-frame--postoffice .scene-description {
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+
+.scene-frame--postoffice .scene-actions {
+  margin-top: 16px;
+}
+
+.scene-frame--postoffice .scene-frame__snow {
+  opacity: 0.38;
+}
+
+.scene-frame--northernsky .scene-frame__aurora {
+  animation-duration: 12s;
+  opacity: 0.5;
+}
+
+.sky-sleigh {
+  position: absolute;
+  z-index: 3;
+  top: 23%;
+  left: -16vw;
+  width: clamp(180px, 19vw, 320px);
+  color: #e5c789;
+  opacity: 0;
+  filter: drop-shadow(0 8px 15px rgba(1, 8, 13, 0.58)) drop-shadow(0 0 12px rgba(205, 235, 211, 0.28));
+  pointer-events: none;
+}
+
+.sky-sleigh.is-visible {
+  animation: sleigh-flight 9s ease-in-out both;
+}
+
+.sky-sleigh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scene-frame--memoryroom .scene-frame__grade {
+  background:
+    linear-gradient(90deg, rgba(7, 12, 12, 0.7) 0%, rgba(7, 12, 12, 0.38) 45%, rgba(7, 12, 12, 0.06) 82%),
+    linear-gradient(0deg, rgba(7, 12, 12, 0.56), transparent 60%);
+}
+
+@keyframes snowfall {
+  0% { transform: translate3d(0, -12px, 0); }
+  100% { transform: translate3d(var(--snow-drift), 105vh, 0); }
+}
+
+@keyframes photo-settle {
+  from { transform: scale(1.065); }
+  to { transform: scale(1.025); }
+}
+
+@keyframes aurora-breathe {
+  from { transform: translate3d(-3%, 0, 0) scale(0.96); opacity: 0.2; }
+  to { transform: translate3d(4%, 2%, 0) scale(1.08); opacity: 0.42; }
+}
+
+@keyframes sleigh-flight {
+  0% { opacity: 0; transform: translate3d(-4vw, 0, 0) rotate(-3deg); }
+  9% { opacity: 0.92; }
+  76% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(125vw, -5vh, 0) rotate(2deg); }
+}
+
+@keyframes note-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .scene-frame__grade {
+    background:
+      linear-gradient(90deg, rgba(4, 12, 15, 0.52), rgba(4, 12, 15, 0.12)),
+      linear-gradient(0deg, rgba(4, 12, 15, 0.82) 0%, rgba(4, 12, 15, 0.38) 56%, rgba(4, 12, 15, 0.25));
+  }
+
+  .scene-frame__photo {
+    background-position: 56% center;
+  }
+
+  .arrival-wordmark {
+    top: 18px;
+    left: 20px;
+    font-size: 0.59rem;
+  }
+
+  .arrival-wordmark__mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .scene-content {
+    left: 16px;
+    right: 16px;
+    bottom: 72px;
+    width: auto;
+    max-height: calc(100dvh - 156px);
+    padding: 20px 20px 22px;
+    background: linear-gradient(115deg, rgba(7, 15, 17, 0.83), rgba(7, 15, 17, 0.55));
+    backdrop-filter: blur(10px) saturate(1.12);
+  }
+
+  .scene-heading-group {
+    margin-bottom: 16px;
+  }
+
+  .scene-heading {
+    font-size: clamp(2.25rem, 10vw, 3.15rem);
+  }
+
+  .scene-description {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .scene-actions {
+    gap: 8px;
+    margin-top: 17px;
+  }
+
+  .scene-action {
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 0.78rem;
+  }
+
+  .scene-frame--arrival .scene-frame__grade {
+    background:
+      linear-gradient(90deg, rgba(4, 12, 15, 0.62), rgba(4, 12, 15, 0.08)),
+      linear-gradient(0deg, rgba(4, 12, 15, 0.78), rgba(4, 12, 15, 0.08) 78%);
+  }
+
+  .scene-frame--arrival .scene-frame__photo {
+    background-position: 59% center;
+  }
+
+  .scene-frame--arrival .scene-content {
+    top: auto;
+    bottom: clamp(108px, 18vh, 160px);
+    left: 22px;
+    right: 22px;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  .scene-frame--arrival .scene-heading {
+    max-width: 11ch;
+    font-size: clamp(3.25rem, 15vw, 4.7rem);
+  }
+
+  .scene-frame--arrival .scene-heading-group {
+    margin-bottom: 20px;
+  }
+
+  .scene-frame--arrival .scene-description {
+    max-width: 32ch;
+    font-size: 0.93rem;
+  }
+
+  .scene-frame--workshop .scene-content {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .scene-frame--postoffice {
+    overflow-y: auto;
+  }
+
+  .scene-frame--postoffice .scene-content {
+    width: auto;
+    max-width: none;
+    margin: 0 16px 28px;
+    padding: 106px 0 76px;
+  }
+
+  .scene-frame--postoffice .scene-heading {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
+  }
+
+  .scene-frame--postoffice .scene-frame__grade {
+    background: linear-gradient(0deg, rgba(7, 13, 14, 0.78), rgba(7, 13, 14, 0.48));
+  }
+
+  .sky-sleigh {
+    top: 20%;
+    width: clamp(170px, 48vw, 250px);
+  }
+}
+
+@media (max-height: 720px) and (min-width: 721px) {
+  .scene-content {
+    bottom: 86px;
+    max-height: calc(100dvh - 130px);
+    padding: 22px 27px;
+  }
+
+  .scene-heading {
+    font-size: clamp(2.1rem, 4vw, 3.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame__photo,
+  .scene-frame__aurora,
+  .snowflake,
+  .scene-action,
+  .scene-note {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scene-frame__photo {
+    transform: none;
+  }
+
+  .scene-frame__video {
+    display: none;
+  }
+
+  .scene-frame__aurora {
+    opacity: 0.22;
+  }
+}

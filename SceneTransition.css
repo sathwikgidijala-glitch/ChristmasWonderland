@@ -1,0 +1,8 @@
+.scene-transition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0a1525 0%, #050a12 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 900;
+}

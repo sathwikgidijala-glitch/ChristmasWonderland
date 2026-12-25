@@ -1,0 +1,95 @@
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  padding: 8px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  z-index: 1000;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.music-btn {
+  background: transparent;
+  border: none;
+  color: #f5f0e6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.music-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+
+.volume-slider {
+  width: 70px;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(245, 240, 230, 0.25);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider.ambient {
+  width: 50px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d4af37;
+  cursor: pointer;
+  border: 2px solid #0f172a;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d4af37;
+  cursor: pointer;
+  border: 2px solid #0f172a;
+}
+
+.ambient-label {
+  color: #a0a8b8;
+  display: flex;
+  align-items: center;
+  margin-left: 2px;
+}
+
+@media (max-width: 640px) {
+  .music-player {
+    bottom: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .volume-slider {
+    width: 48px;
+  }
+  .volume-slider.ambient {
+    width: 36px;
+  }
+  .music-btn {
+    width: 28px;
+    height: 28px;
+  }
+}

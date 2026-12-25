@@ -1,0 +1,54 @@
+.loading-screen {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 74% 44%, rgba(122, 112, 86, 0.16), transparent 42%),
+    linear-gradient(145deg, #152321 0%, #091214 58%, #070e11 100%);
+  color: #f7f2e8;
+}
+
+.loading-content {
+  width: min(360px, calc(100vw - 48px));
+  text-align: center;
+}
+
+.loading-title {
+  margin: 0 0 9px;
+  color: #eadfca;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 9vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.loading-subtitle {
+  margin: 0 0 26px;
+  color: rgba(240, 233, 219, 0.64);
+  font-size: 0.73rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.loading-bar {
+  width: 178px;
+  height: 1px;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  background: rgba(246, 240, 226, 0.2);
+}
+
+.loading-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8d9e8d, #dfc58f);
+  transition: width 220ms ease;
+}
+
+.loading-percent {
+  margin: 0;
+  color: rgba(240, 233, 219, 0.48);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
