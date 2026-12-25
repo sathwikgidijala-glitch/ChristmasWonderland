@@ -246,3 +246,24 @@
     min-height: 40px;
   }
 }
+
+.memory-credit {
+  max-width: 43ch;
+  margin: 10px 0 0;
+  color: rgba(231, 208, 164, 0.65);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.memory-credit strong {
+  color: #e2bf7d;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .memory-credit {
+    font-size: 0.59rem;
+  }
+}

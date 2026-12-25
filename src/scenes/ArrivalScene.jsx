@@ -19,6 +19,7 @@ export default function ArrivalScene() {
         </button>
       </div>
       <p className="arrival-footnote">Take a breath. You’re right on time.</p>
+      <p className="arrival-credit">Welcome to the little world of Christmas magic, crafted by <strong>Sai Charan Sathwik</strong></p>
     </SceneFrame>
   )
 }

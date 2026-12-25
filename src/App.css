@@ -355,3 +355,32 @@ button {
     animation: none;
   }
 }
+
+.arrival-credit {
+  max-width: 44ch;
+  margin: 22px 0 0;
+  color: rgba(245, 230, 201, 0.68);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  animation: credit-appear 900ms 500ms ease-out both;
+}
+
+.arrival-credit strong {
+  color: #ecd091;
+  font-weight: 700;
+}
+
+@keyframes credit-appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .arrival-credit {
+    max-width: 35ch;
+    margin-top: 17px;
+    font-size: 0.6rem;
+  }
+}

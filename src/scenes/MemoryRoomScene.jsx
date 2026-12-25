@@ -89,6 +89,7 @@ export default function MemoryRoomScene() {
         </button>
       </div>
       <p className="memory-signoff">Merry Christmas, from our little village to yours.</p>
+      <p className="memory-credit">An experience crafted with imagination by <strong>Sai Charan Sathwik.</strong></p>
     </SceneFrame>
   )
 }
